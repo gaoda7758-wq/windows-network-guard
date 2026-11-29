@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windows 断网保护"
+  short_description: "盘点与迁移 Windows 的 Xray TUN 断网保护，并验证托盘和防火墙状态"
+  default_prompt: "使用 $windows-network-guard 只读检查这台电脑，说明断网保护的当前状态、部署差异和回滚方式。"
