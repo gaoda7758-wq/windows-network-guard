@@ -40,7 +40,7 @@ description: 在 Windows x64 上盘点、迁移、部署或排查基于 v2rayN/X
 
 先读取本机 `C:\ProgramData\CodexNetworkGuard\TraySwitch\status.json` 的 `checkedUtc`、`desiredMode`、`effectiveOutbound` 和 `extraAllowCount`，再分别检查 ActiveStore 和 PersistentStore。时间转换为用户本地时间。比较已提交基线与实际筛选条件；只对照规则名称或数量可能漏掉接口或程序范围的变化。只读排查时直接读取状态和规则；手动启动 Refresh 任务会写入回执，也可能完成待执行的保护切换。
 
-- `Tun-Out` 告警：核对 TUN 接口是否在线、规则实际绑定和完整签名，并与唤醒、代理启动时间比较。上一次核对可能早于隧道上线；规则已匹配时无需重建。
+- `Tun-Out` 告警：核对 TUN 接口是否在线、规则实际绑定、路由和完整签名，并与唤醒、代理启动时间比较。上一次核对早于隧道上线，且当前接口在线、绑定和路由符合预期、完整签名匹配时，可将提醒判为过时。
 - 额外放行告警：在启用的出站 Allow 中排除本机六条已知基线，列出余下规则的来源、应用、接口范围。应用包身份还可能位于规则自身的 `PackageFamilyName`，不能因应用筛选器的 `Package` 为空就判断为所有程序放行。请用户决定如何处理具体规则。保持 Defender 启用。
 - IPv6 无默认路由或正常阶段不能建立 IPv6 会话时，将可用性、已测阻断、端到端出口分别记录。UDP 超时需结合匹配的丢弃证据判断。
 
