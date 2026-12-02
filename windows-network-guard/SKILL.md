@@ -1,6 +1,6 @@
 ---
 name: windows-network-guard
-description: 在 Windows x64 上盘点、迁移、部署或排查基于 v2rayN/Xray TUN 和 Windows Defender 防火墙的断网保护，以及可定时暂停和恢复的托盘程序。适用于新机复现、核心掉线验收、额外出站放行或 Tun-Out 告警。
+description: 在 Windows x64 上盘点、迁移、部署或排查基于 v2rayN/Xray TUN 和 Windows Defender 防火墙的断网保护，以及可定时暂停和恢复的托盘程序。适用于新机复现、核心掉线验收、系统更新后额外出站放行或 Tun-Out 告警。
 ---
 
 # Windows 断网保护
@@ -36,10 +36,12 @@ description: 在 Windows x64 上盘点、迁移、部署或排查基于 v2rayN/X
 
 ## 已装机器的红色提醒
 
+系统或应用更新后出现额外放行，或获准只处理指定规则并更新托盘时，读取[更新后排查与定点处理](references/post-update-audit.md)。其中说明新版规则事件、应用包范围、备份与精确禁用，以及安全刷新现有任务的条件。使用当次批准的规则清单，不把历史案例的规则数量、SID、会话或 GUID 当成本机固定值。
+
 先读取本机 `C:\ProgramData\CodexNetworkGuard\TraySwitch\status.json` 的 `checkedUtc`、`desiredMode`、`effectiveOutbound` 和 `extraAllowCount`，再分别检查 ActiveStore 和 PersistentStore。时间转换为用户本地时间。比较已提交基线与实际筛选条件；只对照规则名称或数量可能漏掉接口或程序范围的变化。只读排查时直接读取状态和规则；手动启动 Refresh 任务会写入回执，也可能完成待执行的保护切换。
 
 - `Tun-Out` 告警：核对 TUN 接口是否在线、规则实际绑定和完整签名，并与唤醒、代理启动时间比较。上一次核对可能早于隧道上线；规则已匹配时无需重建。
-- 额外放行告警：在启用的出站 Allow 中排除本机六条已知基线，列出余下规则的来源、应用、接口范围。请用户决定如何处理具体规则。保持 Defender 启用。
+- 额外放行告警：在启用的出站 Allow 中排除本机六条已知基线，列出余下规则的来源、应用、接口范围。应用包身份还可能位于规则自身的 `PackageFamilyName`，不能因应用筛选器的 `Package` 为空就判断为所有程序放行。请用户决定如何处理具体规则。保持 Defender 启用。
 - IPv6 无默认路由或正常阶段不能建立 IPv6 会话时，将可用性、已测阻断、端到端出口分别记录。UDP 超时需结合匹配的丢弃证据判断。
 
 如需复测托盘，通过真实入口发起短时暂停并观察自动恢复，再按授权测无限期暂停和手动恢复。提醒测试使用唯一命名且只允许本机回环的临时规则，核对实际窗口提示后删除该规则并回读最终保护状态。
