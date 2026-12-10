@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.event.created && github.repository == 'gaoda7758-wq/windows-network-guard'
+    if: github.event.before == '0edb333f1b31cb3339b5c3282e5e347d17035734' && github.repository == 'gaoda7758-wq/windows-network-guard'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -23,7 +23,7 @@ jobs:
           zip=windows-network-guard-2.0.0-rc.3.zip
           test "$(gh api repos/$GH_REPO/git/ref/heads/main --jq .object.sha)" = "$target"
           for file in "$zip" "$zip.sha256"; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/dist/$file?ref=$target" > "$file"
+            gh api --jq .content "repos/$GH_REPO/contents/dist/$file?ref=$target" | base64 --decode > "$file"
           done
           echo "473735D8F8D9BB7B7B544C9EDE7D864BA599C3A7B4A6F3136B68C7A96F71E3F6  $zip" | sha256sum -c -
           sha256sum -c "$zip.sha256"
