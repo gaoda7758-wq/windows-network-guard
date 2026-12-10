@@ -1,0 +1,33 @@
+name: Publish verified RC3
+on:
+  push:
+    branches: [publish-rc3-once]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event.created && github.repository == 'gaoda7758-wq/windows-network-guard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact package, preserve original, publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: gaoda7758-wq/windows-network-guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=7d146dd4c93fd4d8ad63a75ada76b39cc329ab74
+          old=8047500d2c160f6ffefa3b0a222dfdfc53b804b5
+          tag=v2.0.0-rc.3
+          zip=windows-network-guard-2.0.0-rc.3.zip
+          test "$(gh api repos/$GH_REPO/git/ref/heads/main --jq .object.sha)" = "$target"
+          for file in "$zip" "$zip.sha256"; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/dist/$file?ref=$target" > "$file"
+          done
+          echo "473735D8F8D9BB7B7B544C9EDE7D864BA599C3A7B4A6F3136B68C7A96F71E3F6  $zip" | sha256sum -c -
+          sha256sum -c "$zip.sha256"
+          gh api -X POST repos/$GH_REPO/git/refs -f ref=refs/tags/pre-rc3 -f sha="$old"
+          gh api -X POST repos/$GH_REPO/git/refs -f ref=refs/tags/$tag -f sha="$target"
+          gh release create "$tag" "$zip" "$zip.sha256" --verify-tag --prerelease --latest=false --title "Windows Network Guard 2.0.0-rc.3" --notes "新增目标机只读检查、防火墙基线限时回退、分阶段托盘安装和应用围栏核验。请下载独立 Skill ZIP 并核对 SHA-256。先阅读仓库首页和首装手册。应用基线可能立即断网，请准备本地控制台和可恢复镜像。独立 Windows 实机安装和真实回退尚待验证。原版保留在 pre-rc3 标签。"
+
