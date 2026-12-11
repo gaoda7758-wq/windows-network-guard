@@ -58,5 +58,5 @@ if ($PSBoundParameters.ContainsKey('ExtractedV1')) {
     Test-Kit 'assets/guard-kit.zip' $ExtractedV1 @('outputs/GuardTraySetup.exe','tray-app/Install.ps1','reference/outputs/network-kill-switch.ps1.txt')
 }
 if ($PSBoundParameters.ContainsKey('ExtractedV2')) {
-    Test-Kit 'assets/guard-kit-v2.zip' $ExtractedV2 @('outputs/GuardTray.exe','outputs/GuardTraySetup-v2.exe','tray-app/FenceManager.ps1','tray-app/Install.ps1','tray-app/GuardSwitch.ps1')
+    Test-Kit 'assets/guard-kit-v2.zip' $ExtractedV2 @('outputs/GuardTray.exe','outputs/GuardTraySetup-v2.exe','tray-app/FenceManager.ps1','tray-app/Install.ps1','tray-app/GuardSwitch.ps1','tray-app/Configure-NodeSync.ps1','tray-app/NodeSync.cs','tray-app/NodeSyncWorker.cs','tray-app/NodeSyncCaller.cs','tray-app/NodeDatabase.cs')
 }

@@ -1,20 +1,20 @@
 # Windows 双模式断网保护 Skill
 
-**2.0.0-rc.4 · 预发布版**　适用于 Windows x64 上的 v2rayN、Xray 和 Windows Defender 防火墙。独立电脑的完整安装、断网和自动回退仍待实测。建议先在可以恢复的测试机试用。
+**2.0.0-rc.5 · 预发布版**　适用于 Windows x64 上的 v2rayN、Xray 和 Windows Defender 防火墙。V2 托盘新增「节点 DNS 引导白名单」。独立电脑的完整安装、断网和自动回退仍待实测。
 
-[下载独立 Skill 包](https://github.com/gaoda7758-wq/windows-network-guard/raw/main/dist/windows-network-guard-2.0.0-rc.4.zip) · [SHA-256](dist/windows-network-guard-2.0.0-rc.4.zip.sha256) · [新机部署](windows-network-guard/references/fresh-install.md) · [原版存档](https://github.com/gaoda7758-wq/windows-network-guard/tree/8047500d2c160f6ffefa3b0a222dfdfc53b804b5)
+[下载含新版托盘的 Skill 包](https://github.com/gaoda7758-wq/windows-network-guard/raw/main/dist/windows-network-guard-2.0.0-rc.5.zip) · [SHA-256](dist/windows-network-guard-2.0.0-rc.5.zip.sha256) · [新机部署](windows-network-guard/references/fresh-install.md) · [原版存档](https://github.com/gaoda7758-wq/windows-network-guard/tree/8047500d2c160f6ffefa3b0a222dfdfc53b804b5)
 
-本次更新把应用更新后的围栏修复、受影响程序的连通检查和节点同步恢复演练写入运维手册。安装载荷沿用 RC3。参考机 R2 托盘的节点同步按钮有独立的版本与验收范围。[RC4 更新说明](windows-network-guard/references/release.md)
+打开 V2 托盘的「保护状态与档位」页，在「节点 DNS 引导白名单」中选择「仅同步当前选中节点」或「同步列表全部节点」。目标机须已有兼容的 G/T 方案 B 模板，并由管理员登记客户端目录、模板指纹和本机校验资产。之后可在断网时从普通桌面发起同步。[安装与登记](windows-network-guard/references/tray-stages.md) · [操作效果](windows-network-guard/references/modes.md)
 
 ## 先只读检查
 
 将下面这段话交给支持 GitHub 技能安装的智能体。
 
-> 从 https://github.com/gaoda7758-wq/windows-network-guard 的 main 分支安装 windows-network-guard 子目录中的 Skill。已有同名技能时先备份，避免混装。确认读取到 2.0.0-rc.4 后，只读盘点这台电脑。列出兼容条件、未知项、断网风险和恢复方法。不要提权、联网探测或部署网络配置。
+> 从 https://github.com/gaoda7758-wq/windows-network-guard 的 main 分支安装 windows-network-guard 子目录中的 Skill。已有同名技能时先备份，避免混装。确认读取到 2.0.0-rc.5 后，只读盘点这台电脑。列出兼容条件、未知项、断网风险和恢复方法。不要提权、联网探测或部署网络配置。
 
 也可以手动安装。
 
-1. 下载上方独立 ZIP。用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 计算摘要。RC4 的 SHA-256 为 `951C0E6680159DC9F8724150F518F3B97FC32C29AD20B11AC0D1F5800D4CCC8F`。
+1. 下载上方独立 ZIP。用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 计算摘要，与本版 SHA-256 文件对照。
 2. 解压后将完整的 `windows-network-guard` 目录放入智能体的技能目录。Codex 默认使用 `%USERPROFILE%\.codex\skills`。设置过 `CODEX_HOME` 时使用其下的 `skills`。若下载整个仓库，只取含 [SKILL.md](windows-network-guard/SKILL.md) 的子目录。
 3. 新建会话，输入“使用 $windows-network-guard 只读检查本机”。也可以在技能目录用普通权限的 64 位 Windows PowerShell 5.1 运行 `.\scripts\Prepare-Guard.ps1`。无参数时只校验文件并输出计划。
 

@@ -1,12 +1,12 @@
-# Windows Network Guard Skill 2.0.0-rc.4
+# Windows Network Guard Skill 2.0.0-rc.5
 
-RC4 是基于 [RC3](https://github.com/gaoda7758-wq/windows-network-guard/commit/7d146dd4c93fd4d8ad63a75ada76b39cc329ab74) 的文档修订版，继续分发下表中的两份安装载荷。版本号属于 Skill。已装托盘、客户端、安装清单格式和本机配置各自独立。
+RC5 更新 V2 安装载荷，将参考机 R2 的两个节点 DNS 引导同步按钮移植到公开托盘。安装器内嵌新托盘，V2 包附完整源码和目标机登记脚本。登记的客户端目录决定托盘读取哪一份 v2rayN 数据。旧版参考包沿用原摘要。[托盘升级及节点登记](tray-stages.md)
 
 ## RC4 更新
 
 - [应用更新排查](post-update-audit.md)给出额外允许与路径缺口同时出现时的核对顺序。同步后逐项回读新增与失效路径，并按当前用户重新计算覆盖。
 - [验收矩阵](acceptance.md)增加从实际受围栏组件发起无凭据代理请求的记录方法。分别记录 CONNECT、TLS、HTTP 响应及实际业务范围。
-- [节点与双模式模板](modes.md)记录参考机 R2 托盘的权限链、双模板提交和恢复验证。离线同步按钮属于单独验证的定制托盘功能。跨机使用该功能还需适配客户端数据路径并在目标机验证。
+- RC4 记录参考机 R2 托盘的权限链、双模板提交和恢复验证，当时的公开托盘仍沿用 RC3。[RC4 版本记录](https://github.com/gaoda7758-wq/windows-network-guard/tree/3db073edb78c480786cb9e8dbfa5e7e859a67e5f)
 
 ## 获取与核对
 
@@ -15,9 +15,9 @@ RC4 是基于 [RC3](https://github.com/gaoda7758-wq/windows-network-guard/commit
 | 文件 | SHA-256 |
 |---|---|
 | [旧版参考包](../assets/guard-kit.zip) | `9D825306CD4882EF26D7432A8295812A792CB36649D50D6E77EBD0C82C75E8D9` |
-| [V2 候选包](../assets/guard-kit-v2.zip) | `CF570D6D956D83B1888E5DBDE1749105C0C634F9CCCAA00D94D720B73A5B6168` |
-| V2 内 outputs/GuardTraySetup-v2.exe | `DA69FE2B35E497128773093FABA4338874219603CF7BAFEE86E2CF6DD46E6F6D` |
-| V2 内 outputs/GuardTray.exe | `B56D1CEBA9B84D3F8AD31EC6548336FE956E01B9E9266E3AA234B0B04C006AA2` |
+| [V2 候选包](../assets/guard-kit-v2.zip) | `69675890C01A99ED121FCBB3B8EB6B31491CA9BADD6DA485DB2211F9E43D3CBF` |
+| V2 内 outputs/GuardTraySetup-v2.exe | `D8456C19364F1BF89FF4102A7CBA32B5AA7A4FD0BEDCBA111AA34597B20FFBF6` |
+| V2 内 outputs/GuardTray.exe | `FA953569CCA7AF29BD16A7B72DD8EFC3E12117F1D15BF0B8443732BA883437EE` |
 
 要安装技能，将解压出的单层 windows-network-guard 放入目标智能体实际读取的技能目录。Codex 通常使用用户目录下的 .codex/skills，若设置 CODEX_HOME 则以它为准。已有同名技能先备份并比较，避免混合旧文件。在新会话调用 `$windows-network-guard`，确认读取本版本并先做只读盘点。退回技能时恢复上一完整目录。此操作不会回退托盘、任务或网络。
 
@@ -39,4 +39,4 @@ V2 内含独立重编程序和 tray-app 源码。已移除参考机器工作区�
 
 如需复建，在解压副本中使用原生 x64 Windows PowerShell 5.1 运行 `.\tray-app\Build.ps1`，需要 .NET Framework 编译器和 WPF。结果位于 rebuilt 下的新目录。编译可能改变二进制摘要，重新核对四项内嵌载荷并单独登记。不要把自行重编的程序与随包清单混用。
 
-本次验证覆盖离线构建和载荷比对。旧版原机的网络验收、历史回归计数和安装记录均不能作为本候选的升级验收。正式推广前，先在有恢复入口的隔离 Windows 上演练原版升级、失败恢复和回退，按[验收矩阵](acceptance.md)记录结果。新机仍需另验首装。未包含生产节点、完整代理模板、账户或本机状态。
+对本版成品托盘执行了 10 个合成 SQLite 场景和 3 项恢复检查，覆盖两种同步、双模板提交及拒绝写入等分支。另用回环 DNS 验证 G/T 分流，核对两按钮布局、同会话普通用户的模拟令牌和安装器内嵌资源。本版尚待独立 Windows 电脑验证完整首装、同账户 UAC 升级及真实回退。[目标机验收矩阵](acceptance.md)

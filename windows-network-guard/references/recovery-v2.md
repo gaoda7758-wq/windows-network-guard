@@ -17,6 +17,18 @@ G/T 表示代理如何接管流量。下列保护档位独立控制出站权限�
 
 **管理应用。** 回到 `protected`，确认无待切档。在托盘的围栏管理页按目录、单程序、快捷方式或商店应用选择，审阅真实 EXE、子组件及应用包身份后提交。不要把整个磁盘、代理核心或救援通道纳入围栏。内置项移除可能保留为停用模板，自定义项按具体目标移除。软件更新后检查新增路径、失效路径、包身份和扫描缺口，审阅同步差异。核对实际规则和新快照后再进应急档。覆盖计数仅针对管理器识别的目标，仍要抽验实际进程和接口。
 
+## 回退一次节点同步
+
+在本机 `Backups\node-sync` 核对目标备份的时间、32 位十六进制目录名和 `SHA256.json`，确认它对应需要撤销的那次写入。普通权限的同账户托盘须在同一桌面会话运行。原所有者在管理员窗口执行下例，只输入该笔备份的目录名。程序核对私有备份、当前两份模板的写后摘要和 Xray 语法，写入前再备份当前状态。退出码 4 表示已恢复，随后按客户端流程应用并复核两份模板和代理连接。若后来已编辑模板，保留差异并重新审阅。
+
+```powershell
+$id = Read-Host 'Backup directory name (32 lowercase hex digits)'
+if ($id -cnotmatch '^[a-f0-9]{32}$') { throw 'Invalid backup identifier' }
+$tray = Join-Path $env:ProgramData 'CodexNetworkGuard\TraySwitch\GuardTray.exe'
+$process = Start-Process -FilePath $tray -ArgumentList @('--node-sync','restore',$id) -Wait -PassThru
+$process.ExitCode
+```
+
 ## RC3 首装尚未完成
 
 基线仍处于限时验证时，优先按[基线手册](baseline.md)核实本机会话、期限和恢复任务。不要提前装托盘。提交后该期限不再提供自动恢复。若已安装托盘或初始化围栏，先盘点每个组件的实际状态，按依赖逆序处理。单独撤销基线会影响已安装的后台与任务。首装前的整机快照是独立救援途径，不能据此宣称产品回退通过。

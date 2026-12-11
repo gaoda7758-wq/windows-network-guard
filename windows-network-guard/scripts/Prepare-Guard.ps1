@@ -24,7 +24,7 @@ while ($null -ne $parent) {
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $kits=@(
     @('v1','guard-kit.zip','9D825306CD4882EF26D7432A8295812A792CB36649D50D6E77EBD0C82C75E8D9'),
-    @('v2','guard-kit-v2.zip','CF570D6D956D83B1888E5DBDE1749105C0C634F9CCCAA00D94D720B73A5B6168')
+    @('v2','guard-kit-v2.zip','69675890C01A99ED121FCBB3B8EB6B31491CA9BADD6DA485DB2211F9E43D3CBF')
 )
 foreach ($k in $kits) {
     $file=Join-Path $root ('assets/'+$k[1])

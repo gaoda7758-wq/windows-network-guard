@@ -25,7 +25,7 @@ $kits = @{ ExtractedV1='C:\GuardLab\run01\v1'; ExtractedV2='C:\GuardLab\run01\v2
 
 安装阶段的 StageDigest 将阶段、当前账户、本机状态文件和安装器摘要绑定，方便发现两个窗口之间的变化。只使用本轮管理员检查显示并已审核的摘要。它不能代替授权、独立验证文件来源、实时任务核查或本机备份。升级前核对控制状态、最近回执时间、原始基线和恢复能力。停止其他切档或升级操作。
 
-**已知版本。** 脚本先比对安装清单与实际文件，再校验整组来源。原托盘须与随包 V1 安装器内嵌的托盘和后台摘要一致。V2 已与随包目标一致时只复核。其他 V2 仅识别原 RC1 的完整载荷组合。自编译、单独热修、更新版本或来源不明时停止，保留原安装并单独核对差异，不要修改清单来强行升级。
+**已知版本。** 脚本先比对安装清单与实际文件，再校验整组来源。原托盘须与随包 V1 安装器内嵌的托盘和后台摘要一致。V2 已与随包目标一致时只复核。RC1 和公开 RC2 至 RC4 的完整载荷组合可进入升级阶段。对自编译或单机定制版本，保留原安装并单独核对差异。
 
 **权限边界。** 按随包基线和托盘默认权限，本机 Users 对普通状态文件和程序有读取及读取权限描述符的权限，因此普通桌面窗口可核对文件和读取安装回执。它无需管理任务或读取受限备份。不同 ACL、组织策略或重定向可能使读取失败。此时保留现场，用管理员窗口核实原因，勿放宽权限或用管理员窗口启动托盘。普通用户不能单凭文件确定任务和实际策略正常。
 
@@ -76,3 +76,37 @@ $kits = @{ ExtractedV1='C:\GuardLab\run01\v1'; ExtractedV2='C:\GuardLab\run01\v2
 (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime()
 Get-Process -Name xray,v2rayN,GuardTray | Select-Object ProcessName,@{n='StartedUtc';e={$_.StartTime.ToUniversalTime()}}
 ~~~
+
+## 6　登记节点 DNS 引导白名单
+
+这个步骤用于 RC5 V2 托盘。普通桌面打开「保护状态与档位」，可见「仅同步当前选中节点」和「同步列表全部节点」。初次登记前点击会收到配置提示。先在目标机确认接受[方案 B 的精确域名明文引导](modes.md)，并确认已有兼容的 G 和 T 模板、客户端数据库及当前选择文件。登记工具位于校验过的 V2 包 `tray-app\Configure-NodeSync.ps1`。它使用默认安装根目录中的当前版托盘。
+
+**在普通用户窗口预览。** 从客户端导出或取得目标机的标准及 TUN 完整配置模板，单独审阅 DNS、路由、入站和其他字段，保留已确认的两份 JSON。使用本机固定磁盘上的实际绝对路径。脚本将两份模板的结构指纹与该目录下的实际数据库比较，成功时输出两个指纹。名单内的具体节点名不参与指纹计算。
+
+```powershell
+$register = Join-Path $kits.ExtractedV2 'tray-app\Configure-NodeSync.ps1'
+$client = Read-Host 'Absolute v2rayN client directory'
+& $register -Mode Preview -ClientRoot $client -ConfigTemplate (Read-Host 'Reviewed G template JSON file') -TunTemplate (Read-Host 'Reviewed T template JSON file')
+```
+
+**在同一账户的管理员窗口登记。** 在该窗口重新设置 `$kits` 和 `$register`。填入同一客户端路径和刚才核验的两个指纹。另备一个目录，其中包含来自已核实版本的 `xray.exe`、`geoip.dat` 和 `geosite.dat`。用独立可信的分发记录或已核验的归档确认三项 SHA-256。登记脚本校验复制后的字节，将三项资产和策略发布到受保护目录，并创建私有备份目录。
+
+```powershell
+$register = Join-Path $kits.ExtractedV2 'tray-app\Configure-NodeSync.ps1'
+$binding = @{
+    ClientRoot = Read-Host 'Same v2rayN client directory'
+    ConfigFingerprint = Read-Host 'Reviewed G fingerprint'
+    TunFingerprint = Read-Host 'Reviewed T fingerprint'
+}
+$assets = @{
+    AssetDirectory = Read-Host 'Directory containing the three verified files'
+    XraySha256 = Read-Host 'Trusted SHA-256 of xray.exe'
+    GeoipSha256 = Read-Host 'Trusted SHA-256 of geoip.dat'
+    GeositeSha256 = Read-Host 'Trusted SHA-256 of geosite.dat'
+}
+& $register -Mode Provision @binding @assets
+```
+
+回普通桌面发起所需同步，确认同账户 UAC。成功提示会给出两份模板同步的域名数。需即时应用时，在 v2rayN 重启服务，核对生成配置和代理连通性。[验收记录](acceptance.md)
+
+若经单独审核的迁移已经装好本版托盘，另有旧 R2 的受保护策略和校验资产，普通用户可省略两份模板文件执行 Preview，与保存的指纹比对。管理员使用 `& $register -Mode BindExisting @binding` 核对并绑定旧策略，留存输出的 `OriginalPolicySha256`。需要撤销这一步时，使用 `-Mode RestoreBinding -ClientRoot` 和 `-OriginalPolicySha256` 传入相同目录和保存的摘要。定制 R2 本身沿其现有运维流程使用。
