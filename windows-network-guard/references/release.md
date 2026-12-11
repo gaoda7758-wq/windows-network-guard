@@ -1,6 +1,12 @@
-# 2.0.0-rc.3 · 本地候选版
+# Windows Network Guard Skill 2.0.0-rc.4
 
-基于[原仓库固定提交](https://github.com/gaoda7758-wq/windows-network-guard/tree/8047500d2c160f6ffefa3b0a222dfdfc53b804b5/windows-network-guard)。保留原版工具和专项指南，新增只读盘点、双模式运维、围栏、验收及恢复资料。版本号属于 Skill。客户端、托盘载荷、安装清单格式和本机配置各自独立。
+RC4 是基于 [RC3](https://github.com/gaoda7758-wq/windows-network-guard/commit/7d146dd4c93fd4d8ad63a75ada76b39cc329ab74) 的文档修订版，继续分发下表中的两份安装载荷。版本号属于 Skill。已装托盘、客户端、安装清单格式和本机配置各自独立。
+
+## RC4 更新
+
+- [应用更新排查](post-update-audit.md)给出额外允许与路径缺口同时出现时的核对顺序。同步后逐项回读新增与失效路径，并按当前用户重新计算覆盖。
+- [验收矩阵](acceptance.md)增加从实际受围栏组件发起无凭据代理请求的记录方法。分别记录 CONNECT、TLS、HTTP 响应及实际业务范围。
+- [节点与双模式模板](modes.md)记录参考机 R2 托盘的权限链、双模板提交和恢复验证。离线同步按钮属于单独验证的定制托盘功能。跨机使用该功能还需适配客户端数据路径并在目标机验证。
 
 ## 获取与核对
 

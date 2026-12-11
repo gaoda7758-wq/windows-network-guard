@@ -1,24 +1,26 @@
 # Windows 双模式断网保护 Skill
 
-**2.0.0-rc.3 · 预发布版**　适用于 Windows x64 上的 v2rayN、Xray 和 Windows Defender 防火墙。独立电脑的完整安装、断网和自动回退仍待实测。建议先在可以恢复的测试机试用。
+**2.0.0-rc.4 · 预发布版**　适用于 Windows x64 上的 v2rayN、Xray 和 Windows Defender 防火墙。独立电脑的完整安装、断网和自动回退仍待实测。建议先在可以恢复的测试机试用。
 
-[下载独立 Skill 包](https://github.com/gaoda7758-wq/windows-network-guard/raw/main/dist/windows-network-guard-2.0.0-rc.3.zip) · [SHA-256](dist/windows-network-guard-2.0.0-rc.3.zip.sha256) · [新机部署](windows-network-guard/references/fresh-install.md) · [原版存档](https://github.com/gaoda7758-wq/windows-network-guard/tree/8047500d2c160f6ffefa3b0a222dfdfc53b804b5)
+[下载独立 Skill 包](https://github.com/gaoda7758-wq/windows-network-guard/raw/main/dist/windows-network-guard-2.0.0-rc.4.zip) · [SHA-256](dist/windows-network-guard-2.0.0-rc.4.zip.sha256) · [新机部署](windows-network-guard/references/fresh-install.md) · [原版存档](https://github.com/gaoda7758-wq/windows-network-guard/tree/8047500d2c160f6ffefa3b0a222dfdfc53b804b5)
+
+本次更新把应用更新后的围栏修复、受影响程序的连通检查和节点同步恢复演练写入运维手册。安装载荷沿用 RC3。参考机 R2 托盘的节点同步按钮有独立的版本与验收范围。[RC4 更新说明](windows-network-guard/references/release.md)
 
 ## 先只读检查
 
 将下面这段话交给支持 GitHub 技能安装的智能体。
 
-> 从 https://github.com/gaoda7758-wq/windows-network-guard 的 main 分支安装 windows-network-guard 子目录中的 Skill。已有同名技能时先备份，避免混装。确认读取到 2.0.0-rc.3 后，只读盘点这台电脑。列出兼容条件、未知项、断网风险和恢复方法。不要提权、联网探测或部署网络配置。
+> 从 https://github.com/gaoda7758-wq/windows-network-guard 的 main 分支安装 windows-network-guard 子目录中的 Skill。已有同名技能时先备份，避免混装。确认读取到 2.0.0-rc.4 后，只读盘点这台电脑。列出兼容条件、未知项、断网风险和恢复方法。不要提权、联网探测或部署网络配置。
 
 也可以手动安装。
 
-1. 下载上方独立 ZIP。用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 核对压缩包。RC3 摘要为 `473735D8F8D9BB7B7B544C9EDE7D864BA599C3A7B4A6F3136B68C7A96F71E3F6`。
+1. 下载上方独立 ZIP。用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 计算摘要。RC4 的 SHA-256 为 `951C0E6680159DC9F8724150F518F3B97FC32C29AD20B11AC0D1F5800D4CCC8F`。
 2. 解压后将完整的 `windows-network-guard` 目录放入智能体的技能目录。Codex 默认使用 `%USERPROFILE%\.codex\skills`。设置过 `CODEX_HOME` 时使用其下的 `skills`。若下载整个仓库，只取含 [SKILL.md](windows-network-guard/SKILL.md) 的子目录。
 3. 新建会话，输入“使用 $windows-network-guard 只读检查本机”。也可以在技能目录用普通权限的 64 位 Windows PowerShell 5.1 运行 `.\scripts\Prepare-Guard.ps1`。无参数时只校验文件并输出计划。
 
 安装 Skill 不会启用断网保护，也不会自动升级已有托盘。更新技能前请备份旧目录。恢复旧技能只影响智能体资料，已应用的网络策略需要[单独恢复](windows-network-guard/references/recovery-v2.md)。
 
-## RC3 新增与改进
+## 部署与运维入口
 
 | 使用场景 | 操作与文档 |
 |---|---|
@@ -37,6 +39,6 @@
 
 ## 验证范围
 
-Windows PowerShell 5.1 和 PowerShell 7 均通过打包校验、只读准备及模拟检查。每个环境完成 98 项规划、基线与阶段检查，另测 11 种文件异常。未验证独立机器上的完整部署和真实回退。请按目标机的实测结果判断保护范围。
+离线验证覆盖 Windows PowerShell 5.1 和 PowerShell 7 的打包校验、只读准备及模拟检查。独立机器的完整部署和真实回退仍待目标机实测。
 
-[版本与组件摘要](windows-network-guard/references/release.md)中的“本地候选版”指打包时的验证状态。公开包保留原始测试字节。Skill 版本与托盘版本独立。反馈问题时请隐去订阅、节点、密钥、个人路径和原始网络记录。
+Skill 与托盘分别登记版本和摘要。反馈问题时请隐去订阅、节点、密钥、个人路径和原始网络记录。[版本与组件摘要](windows-network-guard/references/release.md)

@@ -2,12 +2,12 @@
 name: windows-network-guard
 description: 在 Windows x64 上只读盘点、迁移或排查 v2rayN/Xray 的系统代理与 TUN 双模式断网保护、Defender 防火墙、应用围栏和 GuardTray。适用于新机分阶段部署、旧版升级、额外放行告警、代理故障、DNS 与浏览器泄漏核查、停核验收和离线恢复。
 metadata:
-  version: "2.0.0-rc.3"
+  version: "2.0.0-rc.4"
 ---
 
 # Windows 双模式网络保护
 
-这是本地候选版。先确定用户要盘点、修复、迁移还是实测。默认只读。安装技能只提供资料和工具。新机按[首装流程](references/fresh-install.md)建立基线、安装兼容托盘、初始化围栏并升级。单独的 V2 安装器仍要求已有兼容部署。全链路尚未在独立机器实测。不要把参考机器的通过结果转移到目标机。
+先确定用户要盘点、修复、迁移还是实测。默认只读。安装技能只提供资料和工具。新机按[首装流程](references/fresh-install.md)建立基线、安装兼容托盘、初始化围栏并升级。单独的 V2 安装器仍要求已有兼容部署。全链路尚未在独立机器实测。不要把参考机器的通过结果转移到目标机。
 
 ## 新机和已有机器共用入口
 
@@ -27,8 +27,8 @@ metadata:
 | 任务 | 操作入口 |
 |---|---|
 | 首装、旧版迁移、围栏初始化、托盘升级 | 新机按上述顺序操作。已有部署核对[兼容条件](references/migration-v2.md)，再从已确认的阶段继续。 |
-| 双模式切换、应用管理、Codex 重连、节点和私网 DNS | [运行与排障](references/modes.md)、[DNS 和首跳加密](references/dns-and-upstream-audit.md) |
-| 更新后告警、额外 Allow、Tun-Out、程序信任 | [定点排查](references/post-update-audit.md)、[路径权限](references/xray-trust-and-recovery.md)。G 下核实离线锚点，T 下核实活跃绑定。不要按数量或名称直接放行。 |
+| 双模式切换、Codex 重连、节点同步和私网 DNS | [运行与排障](references/modes.md)含支持离线节点同步的托盘版本及双模板验收方法。解析策略见 [DNS 和首跳加密](references/dns-and-upstream-audit.md)。 |
+| 应用更新后额外 Allow、围栏路径缺口、Tun-Out 告警 | 按[定点排查](references/post-update-audit.md)核实包族、所有者和当前程序路径，分别签收规则签名与应用覆盖。G 下核实离线锚点，T 下核实活跃绑定。程序信任见[路径权限](references/xray-trust-and-recovery.md)。 |
 | 停核、恢复、双栈或浏览器验收 | [验收矩阵及记录格式](references/acceptance.md)。按获准范围执行并标注缺测项。 |
 | 断网、配置或版本回退 | [分层恢复](references/recovery-v2.md) |
 | 用户明确希望长期约束其他会话 | [可选账户规则](references/optional-consent.md)。仅提供审阅，单独确认目标及差异后才写入。 |
